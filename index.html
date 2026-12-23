@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Irya Nature Stay — À La Carte Menu</title>
+  <style>
+    :root {
+      --black: #000000;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --sand: #efe7dc;
+      --gold: #c8a58b;
+      --gold-dark: #a67f63;
+      --text: #1c1917;
+      --muted: #6e655e;
+      --border: #e6ddd2;
+      --veg: #2c7a4b;
+      --nonveg: #b42318;
+      --egg: #d4932a;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 108px;
+      min-height: 100vh;
+    }
+
+    /* Brand Header */
+    .header {
+      background: var(--black);
+      color: #fff;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 50px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .room-badge {
+      background: rgba(200, 165, 139, 0.16);
+      border: 1px solid var(--gold);
+      color: #f6eadf;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .header-owner-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 165, 139, 0.45);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Hero Banner */
+    .menu-hero {
+      text-align: center;
+      padding: 20px 16px 14px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .menu-hero h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .menu-hero p {
+      margin: 6px 0 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .hero-divider::before,
+    .hero-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Category Pills */
+    .tabs-wrap {
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 76px;
+      z-index: 15;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      max-width: 640px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: #f6eadf;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .section-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text);
+      padding: 14px 2px 8px;
+      border-bottom: 1px solid var(--border);
+      margin: 4px 0 10px;
+    }
+    .section-heading:first-child { padding-top: 2px; }
+
+    /* Menu Cards */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.03);
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .diet-dot {
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--veg);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .diet-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--veg);
+    }
+    .diet-dot.nonveg { border-color: var(--nonveg); }
+    .diet-dot.nonveg::after { background: var(--nonveg); }
+    .diet-dot.egg { border-color: var(--egg); }
+    .diet-dot.egg::after { background: var(--egg); }
+
+    .item-name { font-size: 0.96rem; font-weight: 600; color: var(--text); }
+    .item-price { font-size: 0.92rem; font-weight: 700; color: var(--gold-dark); padding-left: 21px; }
+
+    .add-btn {
+      background: #fff;
+      color: var(--black);
+      border: 1.5px solid var(--black);
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      background: var(--black);
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .qty-ctrl button {
+      background: transparent;
+      border: none;
+      color: #f6eadf;
+      width: 32px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-ctrl span { min-width: 22px; text-align: center; font-size: 0.88rem; font-weight: 700; }
+
+    /* Good to Know & Footer */
+    .good-to-know {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+    }
+    .good-to-know h3 {
+      margin: 0 0 4px;
+      font-size: 0.75rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .good-to-know p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+    .site-footer {
+      max-width: 640px;
+      margin: 20px auto 0;
+      padding: 16px;
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 2px solid var(--gold);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .site-footer a {
+      color: #f6eadf;
+      font-weight: 700;
+      text-decoration: none;
+      display: block;
+      margin-top: 3px;
+      font-size: 0.88rem;
+    }
+    .footer-right { text-align: right; }
+    .footer-right strong { display: block; color: #fff; margin-top: 2px; }
+
+    /* Sticky Cart Bar */
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(250, 247, 242, 1) 70%, rgba(250, 247, 242, 0));
+      z-index: 30;
+      display: none;
+    }
+    .cart-bar.show { display: block; }
+    .cart-btn {
+      width: 100%;
+      max-width: 608px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--black);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .cart-btn .pill {
+      background: var(--gold);
+      color: var(--black);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* Checkout View */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 4px 0 14px;
+      cursor: pointer;
+    }
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 10px;
+    }
+    .order-row:last-of-type { border-bottom: none; }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1.5px solid var(--text);
+    }
+
+    /* Form Fields */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .req-star { color: var(--nonveg); font-weight: 700; }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { outline: none; border-color: var(--black); }
+    .field-invalid {
+      border-color: var(--nonveg) !important;
+      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.16);
+    }
+    .spice-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .spice-pill {
+      padding: 10px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+    }
+    .spice-pill.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: #f6eadf;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--black);
+      color: #f6eadf;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .error-box {
+      display: none;
+      background: #fef3f2;
+      color: var(--nonveg);
+      border: 1px solid #fecdca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .error-box.show { display: block; }
+
+    /* Confirmation View */
+    .success-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .success-summary {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 18px 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* Owner Mode Panel (Hidden from Guests) */
+    .owner-bar {
+      background: #141210;
+      color: #f6eadf;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .owner-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .owner-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .owner-lock-btn {
+      background: rgba(200, 165, 139, 0.15);
+      border: 1px solid var(--gold);
+      color: #f6eadf;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .owner-guest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 1fr 96px 68px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) {
+      .owner-guest-grid { grid-template-columns: 1fr; }
+      .manual-grid { grid-template-columns: 1fr 1fr; }
+      .manual-grid .manual-name-wrap { grid-column: 1 / -1; }
+    }
+    .owner-field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .owner-bar input,
+    .owner-bar select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(200, 165, 139, 0.45);
+      background: #221e1a;
+      color: #fff;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .owner-bar input::placeholder { color: rgba(246, 234, 223, 0.48); }
+    .owner-bar input:focus,
+    .owner-bar select:focus { outline: none; border-color: var(--gold); }
+    .owner-error {
+      display: none;
+      background: rgba(180, 35, 24, 0.22);
+      border: 1px solid #f97066;
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .owner-error.show { display: block; }
+    .owner-toast {
+      display: none;
+      background: rgba(44, 122, 75, 0.25);
+      border: 1px solid #4ade80;
+      color: #dcfce7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .owner-toast.show { display: block; }
+    .owner-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .save-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: rgba(246, 234, 223, 0.82);
+      cursor: pointer;
+    }
+    .save-check input { width: auto; accent-color: var(--gold); }
+    .manual-add-btn {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .saved-manual-wrap,
+    .owner-bills-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(200, 165, 139, 0.25);
+    }
+    .saved-manual-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(246, 234, 223, 0.7);
+      margin-bottom: 8px;
+    }
+    .saved-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .saved-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #24201c;
+      border: 1px solid rgba(200, 165, 139, 0.4);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      color: #f6eadf;
+    }
+    .saved-chip button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.84rem;
+    }
+    .saved-chip .del-chip { color: #f97066; }
+
+    /* Owner-only Bill Cards */
+    .owner-bill-item {
+      background: #1f1b18;
+      border: 1px solid rgba(200, 165, 139, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .owner-bill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+    .owner-bill-orders {
+      color: rgba(246, 234, 223, 0.75);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .owner-bill-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn-bill-cleared {
+      background: #1e7f43;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-clear-all {
+      background: none;
+      border: 1px solid rgba(249, 112, 102, 0.6);
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .custom-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--sand);
+      color: var(--gold-dark);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .modal-card p { margin: 0 0 14px; font-size: 0.83rem; color: var(--muted); }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      text-align: center;
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .pin-error { color: var(--nonveg); font-size: 0.8rem; min-height: 18px; margin-bottom: 8px; }
+    .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-cancel {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-confirm {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: var(--black);
+      color: #f6eadf;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <img class="brand-logo" src="data:image/jpeg;base64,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" alt="Irya Nature Stay" />
+      <div class="header-right">
+        <div class="room-badge" id="roomBadge" onclick="jumpToRoomSelect()">Select Room</div>
+        <button type="button" class="header-owner-btn" id="headerOwnerBtn" onclick="openPinModal()">&#128274; Owner</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu View -->
+  <section id="menuView">
+    <div class="menu-hero">
+      <h1>À LA CARTE MENU</h1>
+      <p>Freshly made, served with love in the lap of nature</p>
+      <div class="hero-divider"><span class="hero-dot"></span></div>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs" id="categoryTabs"></div>
+    </div>
+
+    <main class="container">
+      <!-- Owner Mode Panel (ONLY visible after entering Owner PIN) -->
+      <div class="owner-bar hidden" id="ownerPanel">
+        <div class="owner-bar-head">
+          <span class="owner-badge">&#128275; Owner Mode</span>
+          <button type="button" class="owner-lock-btn" onclick="lockOwnerMode()">Lock</button>
+        </div>
+
+        <div class="owner-guest-grid">
+          <div>
+            <label class="owner-field-label" for="ownerRoomSelect">Room Number *</label>
+            <select id="ownerRoomSelect" required></select>
+          </div>
+          <div>
+            <label class="owner-field-label" for="ownerGuestName">Guest Name *</label>
+            <input type="text" id="ownerGuestName" placeholder="Enter guest name *" required />
+          </div>
+        </div>
+
+        <div class="owner-error" id="ownerError"></div>
+        <div class="owner-toast" id="ownerToast"></div>
+
+        <div class="manual-grid">
+          <div class="manual-name-wrap">
+            <input type="text" id="manualName" placeholder="Manual item (e.g., Campfire BBQ)" />
+          </div>
+          <div>
+            <input type="number" id="manualPrice" placeholder="Price ₹" min="0" inputmode="numeric" />
+          </div>
+          <div>
+            <input type="number" id="manualQty" value="1" min="1" inputmode="numeric" title="Quantity" />
+          </div>
+        </div>
+        <div class="owner-actions">
+          <label class="save-check">
+            <input type="checkbox" id="saveManualCheck" />
+            Save for quick reuse
+          </label>
+          <button type="button" class="manual-add-btn" onclick="addManualItem()">+ Add to Order</button>
+        </div>
+
+        <!-- Saved Quick-Add Manual Items -->
+        <div class="saved-manual-wrap hidden" id="savedManualWrap">
+          <div class="saved-manual-label"><span>Quick-Add Saved Manual Items</span></div>
+          <div class="saved-chips" id="savedManualChips"></div>
+        </div>
+
+        <!-- Owner-Only Today's Bills & Clear Bill Controls -->
+        <div class="owner-bills-wrap hidden" id="ownerBillsWrap">
+          <div class="saved-manual-label">
+            <span>Today's Orders (This Device)</span>
+            <button type="button" class="btn-clear-all" onclick="clearAllOwnerBills()">Clear All</button>
+          </div>
+          <div id="ownerBillsList"></div>
+        </div>
+      </div>
+
+      <div id="menuList"></div>
+
+      <div class="good-to-know">
+        <h3>Good to Know</h3>
+        <p>Please let us know your preferred spice level and any special dietary requirements at checkout.</p>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          <div>For any queries, reach our on-ground manager</div>
+          <a href="tel:+918310527939">+91 83105 27939</a>
+        </div>
+        <div class="footer-right">
+          <div>Stay close to nature</div>
+          <strong>Irya Nature Stay, Chikmagalur</strong>
+        </div>
+      </footer>
+    </main>
+  </section>
+
+  <!-- Checkout View -->
+  <section id="checkoutView" class="container hidden">
+    <button class="back-link" type="button" onclick="showView('menu')">&#8592; Back to Menu</button>
+
+    <div class="panel">
+      <h2>Your Order</h2>
+      <div id="cartItemsList"></div>
+      <div class="total-row">
+        <span>Total</span>
+        <span id="checkoutTotal">₹0</span>
+      </div>
+    </div>
+
+    <form class="panel" id="orderForm" onsubmit="submitOrder(event)">
+      <h2>Guest &amp; Room Details</h2>
+
+      <div class="field">
+        <label for="roomSelect">Room Number <span class="req-star">* (Mandatory)</span></label>
+        <select id="roomSelect" required></select>
+      </div>
+
+      <div class="field">
+        <label for="guestName">Guest Name <span class="req-star">* (Mandatory)</span></label>
+        <input type="text" id="guestName" placeholder="Enter your name" required />
+      </div>
+
+      <div class="field">
+        <label>Spice Level *</label>
+        <div class="spice-group" id="spiceGroup">
+          <button type="button" class="spice-pill" data-spice="No Spice">No Spice</button>
+          <button type="button" class="spice-pill active" data-spice="Mild">Mild</button>
+          <button type="button" class="spice-pill" data-spice="Medium">Medium</button>
+          <button type="button" class="spice-pill" data-spice="Spicy">Spicy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="specialReq">Special Requirements (Optional)</label>
+        <textarea id="specialReq" rows="3" placeholder="e.g., Less oil, Jain food, no onion/garlic, allergies, extra plates..."></textarea>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <button type="submit" class="submit-btn" id="placeOrderBtn">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Confirmation View -->
+  <section id="confirmView" class="container hidden">
+    <div class="success-card">
+      <div class="success-icon">&#10003;</div>
+      <h2 style="margin: 0 0 6px; color: var(--text);">Order Sent to Kitchen!</h2>
+      <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+        Our team at Irya Nature Stay has received your order and will prepare it fresh for you.
+      </p>
+      <div class="success-summary" id="confirmSummary"></div>
+      <button type="button" class="submit-btn" onclick="resetAndStartFresh()">Place Another Order</button>
+    </div>
+  </section>
+
+  <!-- Owner PIN Modal -->
+  <div class="modal-backdrop hidden" id="pinModal" onclick="if(event.target===this) closePinModal()">
+    <form class="modal-card" onsubmit="verifyOwnerPin(event)">
+      <h3>Owner Access</h3>
+      <p>Enter Owner PIN to add manual off-menu items or clear bills.</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" inputmode="numeric" autocomplete="off" />
+      <div class="pin-error" id="pinError"></div>
+      <div class="modal-btns">
+        <button type="button" class="modal-cancel" onclick="closePinModal()">Cancel</button>
+        <button type="submit" class="modal-confirm">Unlock</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Sticky Cart Bar -->
+  <div class="cart-bar" id="cartBar">
+    <button type="button" class="cart-btn" onclick="showView('checkout')">
+      <span><span class="pill" id="cartCount">0</span> Review Order</span>
+      <span id="cartTotal">₹0</span>
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // IRYA NATURE STAY, CHIKMAGALUR — ROOMS, OWNER PIN & MENU CONFIGURATION
+    // =========================================================================
+    const HOMESTAY_NAME = "Irya Nature Stay, Chikmagalur";
+    const OWNER_PIN = "1234"; // Change this 4-digit PIN anytime
+
+    const ROOMS = ["C1", "C2", "C3", "C4", "V1", "V2", "EV1", "EV2"];
+
+    const MENU_ITEMS = [
+      // Veg Starters
+      { id: 1,  name: "Gobi Manchurian",       category: "Veg Starters",     price: 230, diet: "veg" },
+      { id: 2,  name: "Gobi Chilly",           category: "Veg Starters",     price: 230, diet: "veg" },
+      { id: 3,  name: "Gobi Pepper",           category: "Veg Starters",     price: 230, diet: "veg" },
+      { id: 4,  name: "Baby Corn Manchurian",  category: "Veg Starters",     price: 220, diet: "veg" },
+      { id: 5,  name: "Baby Corn Chilly",      category: "Veg Starters",     price: 220, diet: "veg" },
+      { id: 6,  name: "Paneer Manchurian",     category: "Veg Starters",     price: 280, diet: "veg" },
+      { id: 7,  name: "Paneer Chilly",         category: "Veg Starters",     price: 280, diet: "veg" },
+      { id: 8,  name: "Paneer Pakoda",         category: "Veg Starters",     price: 280, diet: "veg" },
+      { id: 9,  name: "Onion Pakoda",          category: "Veg Starters",     price: 150, diet: "veg" },
+      { id: 10, name: "French Fries",          category: "Veg Starters",     price: 160, diet: "veg" },
+      { id: 11, name: "Mirchi Bhajji (5 pcs)", category: "Veg Starters",     price: 100, diet: "veg" },
+
+      // Non-Veg Starters
+      { id: 12, name: "Chilly Chicken",        category: "Non-Veg Starters", price: 350, diet: "nonveg" },
+      { id: 13, name: "Chicken Kabab (8 pcs)", category: "Non-Veg Starters", price: 250, diet: "nonveg" },
+      { id: 14, name: "Chicken Pepper",        category: "Non-Veg Starters", price: 350, diet: "nonveg" },
+      { id: 15, name: "Pudina Chicken",        category: "Non-Veg Starters", price: 350, diet: "nonveg" },
+
+      // Egg Starters
+      { id: 16, name: "Egg Chilly",            category: "Egg Starters",     price: 200, diet: "egg" },
+      { id: 17, name: "Egg Pakoda",            category: "Egg Starters",     price: 200, diet: "egg" },
+      { id: 18, name: "Masala Omelette",       category: "Egg Starters",     price: 80,  diet: "egg" },
+      { id: 19, name: "Egg Bhurji",            category: "Egg Starters",     price: 150, diet: "egg" }
+    ];
+    // =========================================================================
+
+    const SAVED_MANUAL_KEY = "irya_saved_manual_items_v1";
+    const OWNER_BILLS_KEY = "irya_owner_bills_v2";
+    const cart = {};
+    const customItemsById = {};
+    let nextCustomId = 10001;
+    let ownerUnlocked = false;
+    let activeCategory = "All";
+    let selectedSpice = "Mild";
+
+    function init() {
+      const roomOptions = `<option value="">-- Select room (Required) --</option>` +
+        ROOMS.map(r => `<option value="${escapeHtml(r)}">Room ${escapeHtml(r)}</option>`).join("");
+
+      const roomSelect = document.getElementById("roomSelect");
+      const ownerRoomSelect = document.getElementById("ownerRoomSelect");
+      const guestNameEl = document.getElementById("guestName");
+      const ownerGuestNameEl = document.getElementById("ownerGuestName");
+
+      roomSelect.innerHTML = roomOptions;
+      ownerRoomSelect.innerHTML = roomOptions;
+
+      // Auto-select ONLY the room from QR URL (?room=C1) — never restore old guest name or old orders
+      const params = new URLSearchParams(window.location.search);
+      const qrRoom = (params.get("room") || "").trim();
+      if (qrRoom) {
+        const match = ROOMS.find(r => r.toLowerCase() === qrRoom.toLowerCase());
+        if (match) {
+          roomSelect.value = match;
+          ownerRoomSelect.value = match;
+          updateRoomBadge(match);
+        }
+      }
+
+      // Sync Owner & Checkout Room Number + Guest Name
+      roomSelect.addEventListener("change", (e) => {
+        ownerRoomSelect.value = e.target.value;
+        roomSelect.classList.remove("field-invalid");
+        ownerRoomSelect.classList.remove("field-invalid");
+        updateRoomBadge(e.target.value);
+      });
+      ownerRoomSelect.addEventListener("change", (e) => {
+        roomSelect.value = e.target.value;
+        roomSelect.classList.remove("field-invalid");
+        ownerRoomSelect.classList.remove("field-invalid");
+        document.getElementById("ownerError").classList.remove("show");
+        updateRoomBadge(e.target.value);
+      });
+      guestNameEl.addEventListener("input", (e) => {
+        ownerGuestNameEl.value = e.target.value;
+        guestNameEl.classList.remove("field-invalid");
+        ownerGuestNameEl.classList.remove("field-invalid");
+      });
+      ownerGuestNameEl.addEventListener("input", (e) => {
+        guestNameEl.value = e.target.value;
+        guestNameEl.classList.remove("field-invalid");
+        ownerGuestNameEl.classList.remove("field-invalid");
+        document.getElementById("ownerError").classList.remove("show");
+      });
+
+      document.querySelectorAll(".spice-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".spice-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSpice = btn.dataset.spice;
+        });
+      });
+
+      renderTabs();
+      renderMenu();
+      renderSavedManualItems();
+      renderOwnerBills();
+      updateCartUI();
+    }
+
+    function updateRoomBadge(room) {
+      document.getElementById("roomBadge").textContent = room ? `Room ${room}` : "Select Room";
+    }
+
+    function jumpToRoomSelect() {
+      if (getCartItems().length > 0) {
+        showView("checkout");
+        document.getElementById("roomSelect").focus();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function getTodayISTKey() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    }
+
+    function getCurrentTimeIST() {
+      return new Date().toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // ---------------- OWNER ACCESS, MANUAL ITEMS & BILL CLEARING ----------------
+    function openPinModal() {
+      if (ownerUnlocked) {
+        showView("menu");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("pinInput").focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function verifyOwnerPin(event) {
+      event.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === OWNER_PIN) {
+        ownerUnlocked = true;
+        closePinModal();
+        showView("menu");
+        document.getElementById("ownerPanel").classList.remove("hidden");
+        document.getElementById("headerOwnerBtn").textContent = "🔓 Owner";
+        renderSavedManualItems();
+        renderOwnerBills();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("pinError").textContent = "Incorrect PIN. Please try again.";
+        document.getElementById("pinInput").select();
+      }
+    }
+
+    function lockOwnerMode() {
+      ownerUnlocked = false;
+      document.getElementById("ownerPanel").classList.add("hidden");
+      document.getElementById("headerOwnerBtn").textContent = "🔒 Owner";
+    }
+
+    function showOwnerToast(msg) {
+      const el = document.getElementById("ownerToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function loadSavedManualItems() {
+      try { return JSON.parse(localStorage.getItem(SAVED_MANUAL_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveManualItemsList(list) {
+      try { localStorage.setItem(SAVED_MANUAL_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    function renderSavedManualItems() {
+      const list = loadSavedManualItems();
+      const wrap = document.getElementById("savedManualWrap");
+      const chips = document.getElementById("savedManualChips");
+      if (!list.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      chips.innerHTML = list.map((item, idx) => `
+        <span class="saved-chip">
+          <span>${escapeHtml(item.name)} (₹${item.price})</span>
+          <button type="button" onclick="quickAddSavedManual(${idx})">+Add</button>
+          <button type="button" class="del-chip" title="Delete" onclick="deleteSavedManual(${idx})">×</button>
+        </span>
+      `).join("");
+    }
+
+    function validateOwnerRoomAndGuest() {
+      const ownerRoomEl = document.getElementById("ownerRoomSelect");
+      const ownerGuestEl = document.getElementById("ownerGuestName");
+      const errEl = document.getElementById("ownerError");
+      errEl.classList.remove("show");
+      ownerRoomEl.classList.remove("field-invalid");
+      ownerGuestEl.classList.remove("field-invalid");
+
+      if (!ownerRoomEl.value.trim()) {
+        errEl.textContent = "Room Number is mandatory. Please select a room first.";
+        errEl.classList.add("show");
+        ownerRoomEl.classList.add("field-invalid");
+        ownerRoomEl.focus();
+        return false;
+      }
+      if (!ownerGuestEl.value.trim()) {
+        errEl.textContent = "Guest Name is mandatory. Please enter the guest name first.";
+        errEl.classList.add("show");
+        ownerGuestEl.classList.add("field-invalid");
+        ownerGuestEl.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function addManualItemToCart(name, price, qty) {
+      const existing = Object.values(customItemsById).find(
+        i => i.name.toLowerCase() === name.toLowerCase() && i.price === price
+      );
+      let id;
+      if (existing) {
+        id = existing.id;
+      } else {
+        id = nextCustomId++;
+        customItemsById[id] = { id, name, price, isCustom: true };
+      }
+      cart[id] = (cart[id] || 0) + qty;
+      updateCartUI();
+      showOwnerToast(`Added ${qty}× ${name} (₹${price * qty}) to order.`);
+    }
+
+    function addManualItem() {
+      if (!validateOwnerRoomAndGuest()) return;
+
+      const nameEl = document.getElementById("manualName");
+      const priceEl = document.getElementById("manualPrice");
+      const qtyEl = document.getElementById("manualQty");
+      const saveEl = document.getElementById("saveManualCheck");
+      const errEl = document.getElementById("ownerError");
+
+      const name = nameEl.value.trim();
+      const price = Number(priceEl.value);
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+
+      if (!name) {
+        errEl.textContent = "Please enter the manual item name.";
+        errEl.classList.add("show");
+        nameEl.focus();
+        return;
+      }
+      if (isNaN(price) || price < 0 || priceEl.value.trim() === "") {
+        errEl.textContent = "Please enter a valid price in ₹.";
+        errEl.classList.add("show");
+        priceEl.focus();
+        return;
+      }
+
+      addManualItemToCart(name, price, qty);
+
+      if (saveEl.checked) {
+        const list = loadSavedManualItems();
+        const exists = list.some(i => i.name.toLowerCase() === name.toLowerCase() && i.price === price);
+        if (!exists) {
+          list.push({ name, price });
+          saveManualItemsList(list);
+          renderSavedManualItems();
+        }
+      }
+
+      nameEl.value = "";
+      priceEl.value = "";
+      qtyEl.value = "1";
+      nameEl.focus();
+    }
+
+    function quickAddSavedManual(index) {
+      if (!validateOwnerRoomAndGuest()) return;
+      const list = loadSavedManualItems();
+      const item = list[index];
+      if (!item) return;
+      addManualItemToCart(item.name, item.price, 1);
+    }
+
+    function deleteSavedManual(index) {
+      const list = loadSavedManualItems();
+      list.splice(index, 1);
+      saveManualItemsList(list);
+      renderSavedManualItems();
+      showOwnerToast("Removed saved manual item.");
+    }
+
+    // Owner-Only Today's Bills Log (never shown to guests)
+    function loadOwnerBills() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OWNER_BILLS_KEY) || "{}");
+        const today = getTodayISTKey();
+        const cleaned = {};
+        Object.keys(raw).forEach(k => {
+          if (k.startsWith(today + "|")) cleaned[k] = raw[k];
+        });
+        return cleaned;
+      } catch {
+        return {};
+      }
+    }
+
+    function saveOwnerBills(bills) {
+      try { localStorage.setItem(OWNER_BILLS_KEY, JSON.stringify(bills)); } catch {}
+    }
+
+    function recordOwnerOrder(room, guestName, orderRec) {
+      const today = getTodayISTKey();
+      const bills = loadOwnerBills();
+      const key = `${today}|${room.trim().toUpperCase()}|${guestName.trim().toLowerCase()}`;
+      if (!bills[key]) {
+        bills[key] = { room: room.trim(), guestName: guestName.trim(), orders: [] };
+      }
+      bills[key].orders.push(orderRec);
+      saveOwnerBills(bills);
+      renderOwnerBills();
+    }
+
+    function markBillCleared(key) {
+      const bills = loadOwnerBills();
+      const entry = bills[key];
+      delete bills[key];
+      saveOwnerBills(bills);
+      renderOwnerBills();
+      if (entry) {
+        showOwnerToast(`Bill Cleared ✓ — Room ${entry.room} (${entry.guestName})`);
+      }
+    }
+
+    function clearAllOwnerBills() {
+      saveOwnerBills({});
+      renderOwnerBills();
+      showOwnerToast("All bills cleared ✓");
+    }
+
+    function renderOwnerBills() {
+      const wrap = document.getElementById("ownerBillsWrap");
+      const listEl = document.getElementById("ownerBillsList");
+      const bills = loadOwnerBills();
+      const keys = Object.keys(bills);
+
+      if (!keys.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      listEl.innerHTML = keys.map(key => {
+        const b = bills[key];
+        const grand = b.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+        const orderLines = b.orders.map((o, i) =>
+          `#${i + 1} (${escapeHtml(o.time)}): ` +
+          o.items.map(it => `${it.qty}× ${escapeHtml(it.name)}`).join(", ") +
+          ` — ₹${o.total}`
+        ).join("<br>");
+
+        return `
+          <div class="owner-bill-item">
+            <div class="owner-bill-top">
+              <span>Room ${escapeHtml(b.room)} • ${escapeHtml(b.guestName)}</span>
+              <span>₹${grand}</span>
+            </div>
+            <div class="owner-bill-orders">${orderLines}</div>
+            <div class="owner-bill-btns">
+              <button type="button" class="btn-bill-cleared" onclick="markBillCleared('${escapeHtml(key)}')">&#10003; Bill Cleared</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------------- MENU & CART ----------------
+    function getCategories() {
+      return ["All", ...new Set(MENU_ITEMS.map(item => item.category))];
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = getCategories().map(cat => `
+        <button type="button" class="tab ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${escapeHtml(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderCard(item) {
+      const qty = cart[item.id] || 0;
+      const dotClass = item.diet === "nonveg" ? "nonveg" : item.diet === "egg" ? "egg" : "";
+      const dietLabel = item.diet === "nonveg" ? "Non-Veg" : item.diet === "egg" ? "Egg" : "Veg";
+      return `
+        <div class="menu-card">
+          <div class="item-info">
+            <div class="item-title-row">
+              <span class="diet-dot ${dotClass}" title="${dietLabel}"></span>
+              <span class="item-name">${escapeHtml(item.name)}</span>
+            </div>
+            <div class="item-price">₹${item.price}</div>
+          </div>
+          <div>
+            ${qty === 0
+              ? `<button type="button" class="add-btn" onclick="changeQty(${item.id}, 1)">ADD</button>`
+              : `<div class="qty-ctrl">
+                   <button type="button" onclick="changeQty(${item.id}, -1)">−</button>
+                   <span>${qty}</span>
+                   <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const listEl = document.getElementById("menuList");
+      if (activeCategory === "All") {
+        const cats = [...new Set(MENU_ITEMS.map(i => i.category))];
+        listEl.innerHTML = cats.map(cat => {
+          const items = MENU_ITEMS.filter(i => i.category === cat);
+          return `
+            <div class="section-heading">${escapeHtml(cat)}</div>
+            <div class="menu-list">${items.map(renderCard).join("")}</div>
+          `;
+        }).join("");
+      } else {
+        const items = MENU_ITEMS.filter(i => i.category === activeCategory);
+        listEl.innerHTML = `
+          <div class="section-heading">${escapeHtml(activeCategory)}</div>
+          <div class="menu-list">${items.map(renderCard).join("")}</div>
+        `;
+      }
+    }
+
+    function findItemById(id) {
+      const numId = Number(id);
+      return MENU_ITEMS.find(i => i.id === numId) || customItemsById[numId] || null;
+    }
+
+    function changeQty(itemId, delta) {
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+      renderMenu();
+      updateCartUI();
+      if (!document.getElementById("checkoutView").classList.contains("hidden")) {
+        renderCheckoutItems();
+      }
+    }
+
+    function getCartItems() {
+      return Object.entries(cart)
+        .map(([id, qty]) => {
+          const item = findItemById(id);
+          if (!item) return null;
+          return { ...item, qty, subtotal: item.price * qty };
+        })
+        .filter(Boolean);
+    }
+
+    function updateCartUI() {
+      const items = getCartItems();
+      const count = items.reduce((sum, i) => sum + i.qty, 0);
+      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+
+      document.getElementById("cartCount").textContent = `${count} item${count === 1 ? "" : "s"}`;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+      document.getElementById("checkoutTotal").textContent = `₹${total}`;
+
+      const bar = document.getElementById("cartBar");
+      const inMenu = !document.getElementById("menuView").classList.contains("hidden");
+      bar.classList.toggle("show", count > 0 && inMenu);
+    }
+
+    function renderCheckoutItems() {
+      const items = getCartItems();
+      const container = document.getElementById("cartItemsList");
+      if (items.length === 0) {
+        showView("menu");
+        return;
+      }
+      container.innerHTML = items.map(item => `
+        <div class="order-row">
+          <div style="flex: 1;">
+            <div style="font-weight: 600;">
+              ${escapeHtml(item.name)}
+              ${item.isCustom ? `<span class="custom-tag">Manual</span>` : ""}
+            </div>
+            <div style="font-size: 0.8rem; color: var(--muted);">₹${item.price} each</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" onclick="changeQty(${item.id}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+          <div style="min-width: 58px; text-align: right; font-weight: 700;">₹${item.subtotal}</div>
+        </div>
+      `).join("");
+    }
+
+    function showView(view) {
+      document.getElementById("menuView").classList.toggle("hidden", view !== "menu");
+      document.getElementById("checkoutView").classList.toggle("hidden", view !== "checkout");
+      document.getElementById("confirmView").classList.toggle("hidden", view !== "confirm");
+      document.getElementById("errorBox").classList.remove("show");
+
+      if (view === "checkout") {
+        renderCheckoutItems();
+      }
+      updateCartUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function submitOrder(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById("errorBox");
+      errorBox.classList.remove("show");
+
+      const items = getCartItems();
+      const roomEl = document.getElementById("roomSelect");
+      const guestEl = document.getElementById("guestName");
+      const roomNumber = roomEl.value.trim();
+      const guestName = guestEl.value.trim();
+      const specialRequirements = document.getElementById("specialReq").value.trim();
+
+      roomEl.classList.remove("field-invalid");
+      guestEl.classList.remove("field-invalid");
+
+      if (items.length === 0) {
+        showError("Please select at least one item.");
+        return;
+      }
+      if (!roomNumber) {
+        roomEl.classList.add("field-invalid");
+        roomEl.focus();
+        showError("Room Number is mandatory. Please select a room.");
+        return;
+      }
+      if (!guestName) {
+        guestEl.classList.add("field-invalid");
+        guestEl.focus();
+        showError("Guest Name is mandatory. Please enter the guest name.");
+        return;
+      }
+
+      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+      const payloadItems = items.map(i => ({
+        name: i.isCustom ? `${i.name} [Manual]` : i.name,
+        qty: i.qty,
+        price: i.price,
+        subtotal: i.subtotal
+      }));
+
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending Order...";
+
+      try {
+        const res = await fetch("/api/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            homestayName: HOMESTAY_NAME,
+            roomNumber,
+            guestName,
+            spiceLevel: selectedSpice,
+            specialRequirements,
+            items: payloadItems,
+            total
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Could not send order. Please try again.");
+        }
+
+        // Only log inside Owner Mode if Owner placed it — guests always stay completely separate & fresh
+        if (ownerUnlocked) {
+          recordOwnerOrder(roomNumber, guestName, {
+            orderId: data.orderId || "Confirmed",
+            time: getCurrentTimeIST(),
+            items: payloadItems,
+            total
+          });
+        }
+
+        document.getElementById("confirmSummary").innerHTML = `
+          <div><strong>Order ID:</strong> ${escapeHtml(data.orderId || "Confirmed")}</div>
+          <div><strong>Room:</strong> ${escapeHtml(roomNumber)}</div>
+          <div><strong>Guest:</strong> ${escapeHtml(guestName)}</div>
+          <div><strong>Spice Level:</strong> ${escapeHtml(selectedSpice)}</div>
+          ${specialRequirements ? `<div><strong>Special Req:</strong> ${escapeHtml(specialRequirements)}</div>` : ""}
+          <hr style="border: none; border-top: 1px solid #e6ddd2; margin: 8px 0;" />
+          ${items.map(i => `<div>• ${i.qty}× ${escapeHtml(i.name)} — ₹${i.subtotal}</div>`).join("")}
+          <div style="margin-top: 8px; font-weight: 700;">Total: ₹${total}</div>
+        `;
+
+        showView("confirm");
+      } catch (err) {
+        showError(err.message || "Could not send order right now. Please call reception at +91 83105 27939.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Place Order";
+      }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+
+    function resetAndStartFresh() {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      document.getElementById("guestName").value = "";
+      document.getElementById("ownerGuestName").value = "";
+      document.getElementById("specialReq").value = "";
+      renderMenu();
+      showView("menu");
+    }
+
+    init();
+  </script>
+</body>
+</html>
